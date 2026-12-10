@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+.vscode
+.idea
+bin
+dist
+coverage.out
+*_test.go
+.env
+.env.*
