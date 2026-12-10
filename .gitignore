@@ -1,0 +1,19 @@
+# Go build output
+/bin/
+/dist/
+/build/
+*.exe
+*.test
+*.out
+coverage.out
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
