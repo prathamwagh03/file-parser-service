@@ -9,7 +9,7 @@ import (
 )
 
 func TestHealthEndpoint(t *testing.T) {
-	router := routes.New()
+	router := routes.InitRoutes(nil, nil, "") // Pass nil for the queue and an empty string for the uploadDir
 	request := httptest.NewRequest(http.MethodGet, "/api/health", nil)
 	response := httptest.NewRecorder()
 
