@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-file_parser}
+      POSTGRES_USER: ${POSTGRES_USER:-fileparser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fileparser}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fileparser} -d ${POSTGRES_DB:-file_parser}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - file-parser-network
+
+  redis:
+    image: redis:latest
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - file-parser-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  file-parser-network:
+    driver: bridge
