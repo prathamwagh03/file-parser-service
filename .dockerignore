@@ -9,3 +9,6 @@ coverage.out
 *_test.go
 .env
 .env.*
+.local
+uploads
+**/*_test.go
